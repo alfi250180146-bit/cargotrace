@@ -1,58 +1,28 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CargoTrace — Global Shipment Visibility & Tracking Platform
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**Live Application:** https://cargotrace-alfi.wasmer.app  
+**Author:** Alfi Munira (250180146) — Information Systems, Universitas Malikussaleh
 
-## About Laravel
+## Overview & Problem Statement
+In global supply chains, shipment updates are often fragmented across carriers and operational teams, leaving customers without real-time visibility and delaying responses to customs holds or port congestion. **CargoTrace** solves this by providing an end-to-end shipment visibility platform with enforced lifecycle transitions, append-only tracking timelines, deterministic ETA/delay calculation, exception management, interactive route mapping, and an authenticated REST API.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Key Features
+- **Role-Based Access Control (RBAC):** Server-side authorization via middleware and policies for `Admin`, `Operator`, and `Customer`.
+- **Enforced Shipment Lifecycle:** Strict state machine (`CREATED` → `BOOKED` → `PICKED_UP` → `IN_TRANSIT` → `DELIVERED`) validated inside database transactions.
+- **Append-Only Tracking & Interactive Map:** Historical tracking events visualized on a **Leaflet.js + OpenStreetMap** route map with real-time weather context from **Open-Meteo API**.
+- **Deterministic ETA & Delay Rules:** Automated delay calculation (`LOW`, `MEDIUM`, `HIGH`) with configurable global and per-carrier thresholds.
+- **Exception Management & Notifications:** Tracks 6 exception types (`CUSTOMS_HOLD`, `WEATHER_DELAY`, `PORT_CONGESTION`, `DAMAGED`, `MISROUTED`, `DOCUMENTATION_ISSUE`), automated audit logging via Eloquent Observers, and in-app customer notifications.
+- **Authenticated REST API:** Token-based API via **Laravel Sanctum** with consistent JSON error responses and a 26-request Postman collection.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tech Stack
+- **Backend:** PHP 8.3, Laravel 13, Eloquent ORM, Laravel Breeze, Laravel Sanctum
+- **Frontend:** Blade Templates, Tailwind CSS, Alpine.js, Leaflet.js 1.9.4, Chart.js 4.4
+- **Database:** MySQL 8+
+- **External APIs:** Open-Meteo Weather API (via Laravel HTTP Client with timeout & caching), OpenStreetMap Tiles
+- **Testing & Deployment:** PHPUnit (99 automated tests), Postman, GitHub, Wasmer.io
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
-```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Local Setup & Installation
+1. Clone the repository:
+   ```bash
+   git clone [https://github.com/alfi250180146-bit/cargotrace.git](https://github.com/alfi250180146-bit/cargotrace.git)
+   cd cargotrace
