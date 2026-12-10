@@ -132,8 +132,8 @@
                     <tbody>
                         @forelse ($shipments as $shipment)
                             <tr class="border-b">
-                                <td class="py-2 pr-4">
-                                    <a href="{{ route('shipments.show', $shipment) }}" class="text-indigo-600 hover:underline">
+                                <td class="py-2 pr-4 select-none" style="user-select: none; -webkit-user-select: none;" oncopy="return false;">
+                                    <a href="{{ route('shipments.show', $shipment) }}" class="text-indigo-600 hover:underline select-none" style="user-select: none; -webkit-user-select: none;" oncopy="return false;">
                                         {{ $shipment->shipment_number }}
                                     </a>
                                 </td>
